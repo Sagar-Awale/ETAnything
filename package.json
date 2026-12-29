@@ -1,0 +1,11 @@
+{
+  "name": "etanything",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Two photos, three taps, likely finish time.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  }
+}

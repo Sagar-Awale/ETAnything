@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ETAnything</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="header">
+        <div>
+          <h1>ETAnything</h1>
+          <p class="subtitle">
+            Two photos from the same spot, a few minutes apart. Tap where it was, where it is now, and where &ldquo;done&rdquo; is.
+          </p>
+        </div>
+        <button type="button" id="load-samples-btn" class="btn-secondary">
+          Load 40% &amp; 50% sample
+        </button>
+      </header>
+
+      <section class="card" aria-labelledby="step-photos-heading">
+        <div class="section-head">
+          <h2 id="step-photos-heading">1. Two photos</h2>
+        </div>
+
+        <div class="photo-grid">
+          <div class="photo-slot">
+            <label class="slot-title" for="photo1-input">Photo 1 (earlier)</label>
+            <div class="file-row">
+              <input
+                type="file"
+                id="photo1-input"
+                accept="image/*"
+                class="file-input"
+              />
+              <label for="photo1-input" class="file-button" id="photo1-label">
+                Add or take photo
+              </label>
+              <img id="photo1-thumb" class="thumb hidden" alt="Photo 1 preview" />
+            </div>
+            <div class="time-row">
+              <div class="time-label-row">
+                <label for="time1-input">Photo 1 time</label>
+                <span id="time1-source" class="source-badge"></span>
+              </div>
+              <input type="datetime-local" id="time1-input" step="1" />
+            </div>
+          </div>
+
+          <div class="photo-slot">
+            <label class="slot-title" for="photo2-input">Photo 2 (now)</label>
+            <div class="file-row">
+              <input
+                type="file"
+                id="photo2-input"
+                accept="image/*"
+                class="file-input"
+              />
+              <label for="photo2-input" class="file-button" id="photo2-label">
+                Add or take photo
+              </label>
+              <img id="photo2-thumb" class="thumb hidden" alt="Photo 2 preview" />
+            </div>
+            <div class="time-row">
+              <div class="time-label-row">
+                <label for="time2-input">Photo 2 time</label>
+                <span id="time2-source" class="source-badge"></span>
+              </div>
+              <input type="datetime-local" id="time2-input" step="1" />
+            </div>
+          </div>
+        </div>
+        <p id="photo-error" class="photo-error hidden" role="alert"></p>
+      </section>
+
+      <section class="card hidden" id="tap-section" aria-labelledby="step-taps-heading">
+        <div class="section-head">
+          <h2 id="step-taps-heading">2. Three taps</h2>
+          <button type="button" id="reset-taps-btn" class="btn-ghost">
+            Reset taps
+          </button>
+        </div>
+
+        <div class="tap-steps" role="tablist" aria-label="Tap points">
+          <button
+            type="button"
+            class="tap-pill"
+            data-step="start"
+            role="tab"
+            aria-selected="true"
+          >
+            <span class="dot dot-start"></span>
+            <span>1. Was</span>
+          </button>
+          <button
+            type="button"
+            class="tap-pill"
+            data-step="now"
+            role="tab"
+            aria-selected="false"
+          >
+            <span class="dot dot-now"></span>
+            <span>2. Now</span>
+          </button>
+          <button
+            type="button"
+            class="tap-pill"
+            data-step="done"
+            role="tab"
+            aria-selected="false"
+          >
+            <span class="dot dot-done"></span>
+            <span>3. Done</span>
+          </button>
+        </div>
+
+        <p id="tap-prompt" class="tap-prompt">
+          Tap where the thing <strong>was</strong> in Photo 1.
+        </p>
+
+        <div class="stage-wrap" id="stage-wrap">
+          <img id="stage-image" class="stage-image" alt="Active photo for tapping" draggable="false" />
+          <svg id="stage-overlay" class="stage-overlay" aria-hidden="true"></svg>
+        </div>
+
+        <p id="stage-caption" class="stage-caption">Showing Photo 1 (earlier)</p>
+      </section>
+
+      <section
+        class="card hidden"
+        id="result-section"
+        aria-labelledby="step-result-heading"
+        aria-live="polite"
+      >
+        <div class="section-head">
+          <h2 id="step-result-heading">3. Estimate</h2>
+        </div>
+        <div id="result-body"></div>
+      </section>
+
+      <footer class="footer">
+        Photos stay on your device. No uploads, no accounts.
+      </footer>
+    </main>
+
+    <script type="module" src="src/app.js"></script>
+  </body>
+</html>
